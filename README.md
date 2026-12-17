@@ -1,3 +1,5 @@
+## Repository ini lanjutan dari TA 1 [my-ta-saya](https://github.com/Morphhed/my-TA-saya)
+
 # Panduan utama TA 2 — Perbandingan backbone SimCLR + CBAM
 
 Simpan panduan ini di `C:\TA\malhari + anno\README.md`. Kode TA 1 tetap di `kodings\malhari_plus_anno`. Ketiga folder metode TA 2 diletakkan sejajar di dalam `kodings`. Data dan keluaran eksperimen berada di root `malhari + anno` beserta subfoldernya.
