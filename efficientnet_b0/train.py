@@ -85,9 +85,13 @@ def main():
     os.makedirs(CHECKPOINT_DIR, exist_ok=True)
     if len(train_loader) == 0:
         raise RuntimeError("Patch training kurang dari satu batch. Periksa BATCH_SIZE.")
-    if torch.cuda.device_count() > 1:
-        print("Menggunakan satu GPU untuk setiap eksperimen.")
     model = SimCLRModel().to(device)
+
+    if torch.cuda.device_count() > 1:
+        model = nn.DataParallel(model, device_ids=[0, 1])
+        print("Menggunakan 2 GPU melalui DataParallel.")
+    else:
+        print("Menggunakan 1 GPU atau CPU.")
 
     criterion = NTXentLoss(device=device, temperature=TEMPERATURE)
     optimizer = configure_optimizer(model, LEARNING_RATE, WEIGHT)
